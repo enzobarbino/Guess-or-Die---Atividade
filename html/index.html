@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Guess or Die</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" type="text/css" media="screen" href="../css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+</head>
+
+<body>
+  <div class="container text-center text-center">
+    <h1 class="title mb-5 mt-5">Guess or Die ☠️</h1>
+    <div class="card p-3 shadow-lg">
+      <div class="card-body">
+
+        <div id="div-instrucoes">
+          <div class="text-center">
+            <h2>Instruções do jogo:</h2>
+
+            <h3 class="text-muted mt-5">
+              O jogo terá dificuldade entre: Fácil, Médio e Difícil. <br>
+              Após escolher a dificuldade você terá chances para acertar o número de acordo com a dificuldade escolhida;
+              <br>
+              se perder todas as chances você morrerá ⚰️.
+            </h3>
+            <h4 class="text-success mt-5 fs-3">Boa sorte!</h4>
+
+          </div>
+          <div class="div-button">
+            <button class="btn btn-lg mt-5" id="button-iniciar">
+              Iniciar Jogo
+            </button>
+          </div>
+        </div>
+
+        <div class="d-none" id="div-dificuldade">
+          <h2 class="h2-titleDif">Escolha a Dificuldade:</h2>
+          <div class="m-5 p-5">
+            <div class="dif-intrucoes">
+              <div>
+                <p>Fácil: <br> Os números são de 1 a 100 e tem 7 chances de acertar.</p>
+              </div>
+              <div class="margin-divs">
+                <p>Médio: <br> Os números são de 1 a 150 e tem 5 chances para acertar.</p>
+              </div>
+              <div>
+                <p>Difícil: <br> Os números são de 1 a 300 e tem 3 chances para acetar. </p>
+              </div>
+            </div>
+            <div class="div-buttons">
+              <button class="btn btn-lg fs-4" id="dif-facil">Fácil</button>
+              <button class="btn fs-4 m-5" id="dif-medio">Médio</button>
+              <button class="btn btn-lg fs-4" id="dif-dificil">Difícil</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-none" id="div-jogo">
+          <h4>Digite o número:</h4>
+          <input id="input-number" type="number">
+          <button id="botao-enviar">Enviar número</button>
+          <button id="botao-reset">Resetar</button>
+          <div id="div-mensagens" class="div-mensagens">
+            <div>
+              <h5><span id="span-chances">Possui 5 chances ainda, escolha com cuidado!</span></h5>
+            </div>
+            <div>
+              <h5><span id="span-sanidade"></span></h5>
+            </div>
+            <div>
+              <p class="text-light"><span id="hist-chute">Nenhuma tentativa enviada!</span></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
