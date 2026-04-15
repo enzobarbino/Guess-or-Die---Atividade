@@ -19,7 +19,6 @@ let historico = [];
 let sanidade = 100;
 let jogoAtivo = false;
 
-// Configurações extraídas do contexto do projeto [cite: 7, 8, 9]
 const CONFIG = {
     FACIL: { limite: 100, tentativas: 7 },
     MEDIO: { limite: 150, tentativas: 5 },
@@ -31,7 +30,7 @@ function iniciarJogo(modo) {
     maxNumero = config.limite;
     tentativasRestantes = config.tentativas;
     numeroSecreto = Math.floor(Math.random() * maxNumero) + 1;
-    penalidadeErro = 100 / tentativasRestantes; // Cálculo de sanidade [cite: 19]
+    penalidadeErro = 100 / tentativasRestantes;
 
     sanidade = 100;
     historico = [];
@@ -48,12 +47,11 @@ function atualizarSanidadeUI() {
     let status = "";
     let cor = "#aaa";
 
-    // Feedback psicológico baseado na sanidade [cite: 21, 22, 23, 24]
     if (sanidade >= 70) { status = "calmo"; cor = "#4caf50"; }
     else if (sanidade >= 40) { status = "tensão"; cor = "#ff9800"; }
     else if (sanidade >= 1) {
         status = "perigo"; cor = "#f44336";
-        document.body.classList.add("tela-perigo"); // Ativa apenas pulso de cor suave
+        document.body.classList.add("tela-perigo");
     } else {
         status = "colapso"; cor = "#ff0000";
         document.body.classList.remove("tela-perigo");
@@ -64,7 +62,7 @@ function atualizarSanidadeUI() {
 
 function atualizarUI(feedback) {
     mensagemSpan.innerText = `Chances: ${tentativasRestantes} | ${feedback}`;
-    // Atualiza o histórico com o array já preenchido
+
     historicoChute.innerText = historico.length > 0
         ? `Histórico: ${historico.join(" - ")}`
         : "Histórico: Vazio";
@@ -101,18 +99,17 @@ function processarChute() {
             mensagemSpan.innerHTML = `<span style="color: #ff0000">O número era ${numeroSecreto}.</span>`;
             botaoEnviar.disabled = true;
         } else {
-            // --- LÓGICA DE PROXIMIDADE ADICIONADA AQUI ---
+
             const distancia = Math.abs(chute - numeroSecreto);
             let dicaProximidade = "";
 
-            // Define "perto" como uma distância menor ou igual a 10 (ajustável)
             if (distancia <= (maxNumero * 0.05)) {
                 dicaProximidade = " (Está quente!)";
             }
 
             const feedbackBase = chute > numeroSecreto ? "Muito ALTO" : "Muito BAIXO";
             atualizarUI(feedbackBase + dicaProximidade);
-            // --------------------------------------------
+
         }
     }
 
@@ -121,7 +118,6 @@ function processarChute() {
     inputNumber.focus();
 }
 
-// Eventos de interface
 botaoIniciar.onclick = () => { divInstrucoes.classList.add("d-none"); divDificuldade.classList.remove("d-none"); };
 difFacil.onclick = () => iniciarJogo('FACIL');
 difMedio.onclick = () => iniciarJogo('MEDIO');
@@ -129,7 +125,6 @@ difDificil.onclick = () => iniciarJogo('DIFICIL');
 
 botaoEnviar.onclick = processarChute;
 
-// Reset completo conforme requisito [cite: 15]
 botaoReset.onclick = () => location.reload();
 
 inputNumber.addEventListener("keypress", (e) => {
